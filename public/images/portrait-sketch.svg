@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" role="img" aria-label="Pen sketch portrait placeholder">
+  <g fill="none" stroke="#2b3a9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 60c-42 0-62 34-58 74 3 34 22 62 58 62s55-28 58-62c4-40-16-74-58-74z"/>
+    <path d="M96 118c10-34 42-50 74-42 22 6 36 22 38 42"/>
+    <path d="M122 140c4-3 10-3 14 0M168 140c4-3 10-3 14 0"/>
+    <path d="M150 150c-2 10-4 16 2 18M130 178c12 8 28 8 40 0"/>
+    <path d="M30 360c4-70 50-110 120-110s116 40 120 110"/>
+    <path d="M118 250c10 16 24 22 32 22s22-6 32-22"/>
+  </g>
+</svg>

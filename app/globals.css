@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Design tokens (Tailwind v4 reads these from CSS instead of tailwind.config) */
+@theme {
+  --color-night-navy: #0b1020;
+  --color-deep-leather: #2a1810;
+  --color-brass: #b08d57;
+  --color-lamp-amber: #ffcf7a;
+  --color-paper-cream: #f6efe2;
+  --color-ink-blue: #2b3a9e;
+  --color-ink-faded: #5b6bbf;
+
+  --font-hand: var(--font-caveat), cursive;
+  --font-hand-alt: var(--font-kalam), cursive;
+  --font-body: var(--font-cormorant), Georgia, serif;
+  --font-ui: var(--font-inter), system-ui, sans-serif;
+
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+
+  /* Falling leaf: drops through the viewport while swaying and spinning */
+  @keyframes leaf-fall {
+    0% {
+      transform: translate3d(0, -12vh, 0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: var(--leaf-opacity, 0.6);
+    }
+    50% {
+      transform: translate3d(var(--leaf-sway, 40px), 50vh, 0) rotate(180deg);
+    }
+    90% {
+      opacity: var(--leaf-opacity, 0.6);
+    }
+    100% {
+      transform: translate3d(0, 112vh, 0) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Firefly: lazy wandering loop */
+  @keyframes firefly-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    25% {
+      transform: translate3d(var(--ff-dx, 30px), calc(var(--ff-dy, 20px) * -1), 0);
+    }
+    50% {
+      transform: translate3d(calc(var(--ff-dx, 30px) * -0.6), var(--ff-dy, 20px), 0);
+    }
+    75% {
+      transform: translate3d(calc(var(--ff-dx, 30px) * 0.4), calc(var(--ff-dy, 20px) * 0.8), 0);
+    }
+  }
+
+  @keyframes firefly-glow {
+    0%,
+    100% {
+      opacity: 0.15;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  /* Paper grain: much fainter than the desk grain so cream stays cream */
+  --grain-paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.2  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* Subtle grain via inline SVG noise, reused by desk and paper */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-night-navy);
+  color: var(--color-paper-cream);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+/* Dark desk: navy to near-black gradient with faint wood grain */
+.desk {
+  background:
+    repeating-linear-gradient(92deg, rgb(255 255 255 / 0.018) 0 2px, transparent 2px 9px),
+    var(--grain), linear-gradient(180deg, #0b1020 0%, #070a14 55%, #030409 100%);
+  background-blend-mode: normal, soft-light, normal;
+}
+
+/* Handwriting in blue pen ink */
+.ink {
+  font-family: var(--font-hand);
+  color: var(--color-ink-blue);
+  text-shadow: 0 0 0.5px rgb(43 58 158 / 0.5);
+  letter-spacing: 0.01em;
+}
+
+/* Cream paper with grain and inner shadow */
+.paper {
+  background-color: var(--color-paper-cream);
+  background-image: var(--grain-paper);
+  color: #2a2520;
+  box-shadow:
+    inset 0 0 40px rgb(120 90 40 / 0.18),
+    inset 0 0 2px rgb(0 0 0 / 0.25);
+}
+
+/* Warm amber halo; combine with a positioned element */
+.lamp-glow {
+  background: radial-gradient(
+    circle at center,
+    rgb(255 207 122 / 0.28) 0%,
+    rgb(255 207 122 / 0.1) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Deep brown leather: grain + soft highlight, no image asset */
+.leather {
+  background-color: var(--color-deep-leather);
+  background-image:
+    var(--grain), radial-gradient(120% 90% at 30% 20%, rgb(120 70 40 / 0.45) 0%, transparent 60%),
+    linear-gradient(160deg, #3a2216 0%, #2a1810 50%, #1a0e08 100%);
+  background-blend-mode: soft-light, normal, normal;
+}
+
+/* Embossed stitching just inside a leather edge */
+.stitched {
+  outline: 2px dashed rgb(176 141 87 / 0.45);
+  outline-offset: -0.9em;
+}
+
+/* Polished brass for the lock and corner guards */
+.brass {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #f6e2b0 0%,
+    #c9a466 35%,
+    #8c6a36 75%,
+    #5a4321 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgb(255 245 210 / 0.7),
+    inset 0 -2px 3px rgb(40 25 10 / 0.6),
+    0 0.3em 0.8em rgb(0 0 0 / 0.55);
+}
+
+/* Gold-foil embossed lettering */
+.gold-emboss {
+  color: #d9b878;
+  background: linear-gradient(180deg, #f3dca2 0%, #c39a55 55%, #8f6a32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.7)) drop-shadow(0 -1px 0 rgb(255 230 180 / 0.15));
+}
+
+/*
+ * Book sizing: one knob (--page-w) scales cover + diary. Desktop shows a
+ * two-page spread; below 768px the diary shows one page at a time.
+ * 13rem reserves room for the nav bar and the caption under the book.
+ */
+.book-size {
+  --page-w: min(440px, 44vw, calc((100svh - 13rem) / 1.35));
+  --page-h: calc(var(--page-w) * 1.35);
+  --book-w: calc(var(--page-w) * 2);
+}
+@media (max-width: 767px) {
+  .book-size {
+    --page-w: min(420px, calc(100vw - 5rem), calc((100svh - 13rem) / 1.35));
+    --book-w: var(--page-w);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp-amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Sample picture: nodes of an AI workflow drawn on a whiteboard at a workshop">
+<rect width="600" height="450" fill="#f6efe2"/>
+<rect x="30" y="30" width="540" height="330" rx="12" fill="#fffdf7" stroke="#2b3a9e" stroke-width="2"/>
+<text x="300" y="80" fill="#2b3a9e" font-family="Arial" font-size="26" font-weight="bold" text-anchor="middle">Dify workflow</text>
+<g stroke="#2b3a9e" stroke-width="2.5" fill="none">
+<line x1="150" y1="170" x2="230" y2="170"/><line x1="330" y1="170" x2="410" y2="170"/>
+<line x1="300" y1="200" x2="300" y2="260"/><line x1="300" y1="260" x2="160" y2="310"/><line x1="300" y1="260" x2="440" y2="310"/>
+</g>
+<g fill="#fffdf7" stroke="#2b3a9e" stroke-width="2.5">
+<rect x="90" y="145" width="60" height="50" rx="8"/>
+<rect x="230" y="145" width="100" height="50" rx="8"/>
+<rect x="410" y="145" width="90" height="50" rx="8"/>
+<rect x="250" y="260" width="100" height="0" rx="8"/>
+<rect x="110" y="290" width="100" height="42" rx="8"/>
+<rect x="390" y="290" width="100" height="42" rx="8"/>
+</g>
+<g fill="#2b3a9e" font-family="Arial" font-size="13" text-anchor="middle">
+<text x="120" y="174">Input</text><text x="280" y="174">LLM</text><text x="455" y="174">Tool</text>
+<text x="160" y="316">RAG</text><text x="440" y="316">Output</text>
+</g>
+<text x="300" y="232" fill="#5b6bbf" font-family="Arial" font-size="12" text-anchor="middle">agent step</text>
+<text x="300" y="410" fill="#5b6bbf" font-family="Arial" font-size="12" text-anchor="middle">sample illustration</text>
+</svg>
