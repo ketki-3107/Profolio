@@ -572,6 +572,7 @@ export const notes: DiaryNotes = {
 export const audio: AudioConfig = {
   playlist: [
     { src: "/audio/theme.mp3", title: "Experience", artist: "Ludovico Einaudi" },
+    { src: "/audio/old-town-road.mp3", title: "Old Town Road", artist: "Lil Nas X" },
     // { src: "/audio/second-song.mp3", title: "Song title", artist: "Artist" },
   ],
   // clickSrc: "/audio/click.mp3", // uncomment once the file exists

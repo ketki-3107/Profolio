@@ -40,3 +40,25 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /private/
+
+# media (images, videos, audio, partial downloads)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.ico
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.m4a
+*.crdownload
+
+# site assets served from public/ and the favicon must stay tracked
+!/public/**
+!/app/favicon.ico
