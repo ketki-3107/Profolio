@@ -11,6 +11,21 @@ const YOUTUBE_ID = /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/;
  * files use the native player. Anything else falls back to a plain link.
  */
 export default function ProjectVideo({ src, title }: ProjectVideoProps) {
+  const drive = src.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (drive) {
+    return (
+      <div className="aspect-video overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/60">
+        <iframe
+          title={`${title} video`}
+          src={`https://drive.google.com/file/d/${drive[1]}/preview`}
+          className="h-full w-full"
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          loading="lazy"
+        />
+      </div>
+    );
+  }
   const yt = src.match(YOUTUBE_ID);
   if (yt) {
     return (

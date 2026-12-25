@@ -1,7 +1,7 @@
 import { skillGroups, type SkillGroup } from "@/data/content";
 
-/** Five groups per page, as in the infographic: first half left, second half right. */
-const SPLIT = Math.ceil(skillGroups.length / 2);
+/** Left page: the first three groups. Right page: the rest. Keeps both pages within their height. */
+const SPLIT = 3;
 
 /** One bordered panel: a pill title on its top edge, then the skills as bullet points. */
 function SkillPanel({ group }: { group: SkillGroup }) {
@@ -10,7 +10,7 @@ function SkillPanel({ group }: { group: SkillGroup }) {
       <h3 className="ink absolute left-1/2 -top-[0.75em] -translate-x-1/2 whitespace-nowrap rounded-full border border-ink-blue/60 bg-paper-cream px-[0.8em] text-[1.15em] leading-[1.6]">
         {group.title}
       </h3>
-      <ul className="ink grid grid-cols-2 gap-x-[0.8em] gap-y-[0.25em] text-[0.85em] leading-snug">
+      <ul className="ink grid grid-cols-3 gap-x-[0.6em] gap-y-[0.25em] text-[0.8em] leading-snug">
         {group.items.map((item) => (
           <li key={item.name} className="flex gap-[0.4em]">
             <span aria-hidden="true" className="text-ink-blue">•</span>

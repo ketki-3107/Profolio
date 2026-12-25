@@ -10,7 +10,6 @@ export const SPREADS = [
   { hash: "about", label: "About", caption: "ABOUT ME" },
   { hash: "journey", label: "Journey", caption: "THE JOURNEY" },
   { hash: "skills", label: "Skills", caption: "SKILLS" },
-  { hash: "memories", label: "Memories", caption: "MEMORIES" },
 ] as const;
 
 export type SpreadHash = (typeof SPREADS)[number]["hash"];
@@ -56,8 +55,6 @@ export const ATMOSPHERE = {
   fireflyMinS: 9,
   fireflyMaxS: 18,
   lampRadiusPx: 320,
-  /** Pause on arrival before the diary opens by itself. */
-  autoOpenDelayMs: 900,
 } as const;
 
 /** Deterministic pseudo-random so server and client render identical markup. */
@@ -107,15 +104,12 @@ export const SPREAD_START: Record<SpreadHash, number> = {
   about: 1,
   journey: 3,
   skills: 5,
-  memories: 7,
 };
 
 export function isSpreadHash(value: string): value is SpreadHash {
   return SPREADS.some((s) => s.hash === value);
 }
 
-/** One memory per page: each picture or certificate gets its own page. */
-export const MEMORIES_PER_PAGE = 1;
 
 /** Book extras (size itself comes from the .book-size CSS variables). */
 export const BOOK = {

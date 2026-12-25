@@ -9,7 +9,7 @@ interface Entry {
   heading: string;
   sub?: string;
   body: string;
-  note: string;
+  note?: string;
   doodle: DoodleName;
 }
 
@@ -28,7 +28,7 @@ function JourneyEntry({ e }: { e: Entry }) {
         {e.sub && <span className="text-ink-faded"> @ {e.sub}</span>}
       </h3>
       <p className="mt-[0.2em] text-[0.92em] leading-snug text-[#2a2520]">{e.body}</p>
-      <p className="ink mt-[0.3em] text-[1.1em] leading-snug">&ldquo;{e.note}&rdquo;</p>
+      {e.note && <p className="ink mt-[0.3em] text-[1.1em] leading-snug">&ldquo;{e.note}&rdquo;</p>}
     </article>
   );
 }

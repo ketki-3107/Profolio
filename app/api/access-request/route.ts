@@ -47,7 +47,7 @@ export async function POST(request: Request) {
         `Email: ${email}`,
         `LinkedIn: ${linkedin}`,
         "",
-        `To approve, open this link and confirm:`,
+        `To approve and send them the video link, click this:`,
         approveUrl,
         "",
         "Ignore this email if you do not want to share the video with them.",

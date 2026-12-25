@@ -46,7 +46,8 @@ export interface ExperienceItem {
   tech: string[];
   /** Used instead of details/tech when one role covers several projects. */
   projects?: ExperienceProject[];
-  diaryNote: string;
+  /** Optional handwritten quote under the entry on the Journey page. */
+  diaryNote?: string;
   doodle: DoodleName;
 }
 
@@ -226,17 +227,17 @@ export interface DiaryNotes {
 export const profile: Profile = {
   name: "Ketki Shinde",
   role: "AI/ML Engineer",
-  location: "Sambhajinagar, Maharashtra",
+  location: "Pune, Maharashtra",
   bio: "I started with a love for robots and never stopped asking how machines learn. Now I build AI with a human heart.",
   quote:
     "I started with a love for robots and never stopped asking how machines learn. Now I build AI with a human heart.",
   longBio: "Helping people build something meaningful.",
   tagline: "Built in the quiet hours.",
   links: {
-    github: "https://github.com/your-handle",
-    linkedin: "https://www.linkedin.com/in/your-handle",
+    github: "https://github.com/ketki-3107",
+    linkedin: "https://www.linkedin.com/in/ketki-shinde-186118287/",
     x: "https://x.com/your-handle",
-    email: "mailto:you@example.com",
+    email: "mailto:shindeketki3107@gmail.com",
   },
   resumeUrl: "/resume.pdf",
   portraitSketch: "/images/about/desk-sketch.png",
@@ -258,7 +259,7 @@ export const experience: ExperienceItem[] = [
     end: "Present",
     location: "Pune",
     summary:
-      "Multi-agent LLM products: VeriDoc compliance checks and AI test automation for Siemens Opcenter.",
+      "I work in the Innovation & Research team at Siemens (through Intelizign), where I pick up whatever new AI technology is arriving in the market and test whether it solves a real business problem. In 2 years, I've built 10+ proofs of concept, taken 5+ to working MVPs, and helped 3 reach production. I also teach teams about agentic AI.",
     details: [],
     tech: [],
     projects: [
@@ -305,7 +306,6 @@ export const experience: ExperienceItem[] = [
         ],
       },
     ],
-    diaryNote: "Proof of concept is where the real work starts.",
     doodle: "rocket",
   },
   {
@@ -314,13 +314,13 @@ export const experience: ExperienceItem[] = [
     start: "Apr 2024",
     end: "Dec 2024",
     location: "Thane",
-    summary: "Healthcare NLP and a tariff digitalisation pipeline with BERT, GPT and Pinecone.",
+    summary:
+      "Applied NLP and LLMs to healthcare documents at a health insurance TPA. I contributed to the hospital tariff digitization pipeline, fine-tuned a model for a medical chatbot, and built a pipeline that automatically sorts incoming medical documents, whether scanned, handwritten or digital, before they are processed.",
     details: [
       "Applied transformer-based NER (BERT) to custom healthcare datasets, achieving 96% accuracy while reducing project costs.",
       "Built a tariff digitalisation pipeline using GPT-3.5/4.0-mini and Pinecone (85% text-extraction accuracy), plus OCR and clustering-based column capture that improved data-extraction efficiency by 88%.",
     ],
     tech: ["Python", "BERT", "GPT-3.5/4.0", "Pinecone", "OCR", "Camelot", "PDFPlumber", "Regex"],
-    diaryNote: "Real documents are messier than any dataset I trained on.",
     doodle: "book",
   },
   {
@@ -329,14 +329,14 @@ export const experience: ExperienceItem[] = [
     start: "Jul 2023",
     end: "Apr 2024",
     location: "Indiana (Remote)",
-    summary: "Freelance models for brain-injury detection, salary and forest-cover prediction.",
+    summary:
+      "Worked as a freelance ML engineer for business clients, turning raw data into insight. I analyzed datasets, built Tableau dashboards for decision-makers, and developed machine learning models on top of that data, including a brain injury detection model.",
     details: [
       "Formulated a brain injury detection model attaining 80%+ accuracy on 1,000+ samples using RFE across multiple ML algorithms.",
       "Developed predictive models for salary and forest-cover reaching 90%+ accuracy, synthesizing SQL features that improved model performance 3x.",
       "Fine-tuned production GPT models and applied DBSCAN and hierarchical clustering to FIFA-20 data, achieving a 61%+ silhouette score.",
     ],
     tech: [],
-    diaryNote: "My first models that someone else depended on.",
     doodle: "pen",
   },
 ];
@@ -394,6 +394,7 @@ export const projects: Project[] = [
     year: 2025,
     type: "engineering",
     cover: "/images/projects/cognidoc-banner.png",
+    video: "cognidoc-demo.mp4",
     overview: `CogniDoc is an AI-assisted compliance platform for engineering documents. A user selects a rulebook, uploads a PDF or DOCX, and receives a report that shows which requirements passed, which were violated, the supporting evidence for each finding, and highlights on the PDF.
 I built the core AI pipeline and the platform around it: rulebook refinement, document extraction, applicability and verification agents, multi-page reasoning, the reviewer feedback loop, token and cost tracking, role-based access with quotas, and the deployment path. The deployment path covers a Docker Compose stack for cloud hosting and a Windows installer with an offline bundle for on-premises customers. I also worked as a forward-deployed engineer, introducing CogniDoc to internal teams.`,
     problem: `Checking engineering documents against a rulebook is slow, manual, and inconsistent. Reviewers take a long time, often disagree on the same page, and miss rules that span several pages. Each finding also needs auditable evidence, and some customers cannot send documents to a public cloud service. A general-purpose chatbot cannot meet these needs, because it gives answers without verifiable evidence and cannot run inside a customer's network.`,
@@ -444,20 +445,6 @@ Roughly 2,000 to 5,000 pages processed per day.`,
       "Docker",
       "CI/CD",
     ],
-  },
-  {
-    slug: "project-one",
-    title: "Project One",
-    summary: "Placeholder summary for the first project.",
-    year: 2026,
-    type: "engineering",
-    cover: "/images/placeholder.svg",
-    overview: "PLACEHOLDER. A short overview of what this project is and who it is for.",
-    problem: "PLACEHOLDER. The problem this project set out to solve.",
-    built: "PLACEHOLDER. What you built, how it works, and the decisions behind it.",
-    tech: ["Next.js", "TypeScript"],
-    liveUrl: "https://example.com",
-    repoUrl: "https://github.com/your-handle/project-one",
   },
   {
     slug: "suitesmith-ai",
@@ -563,6 +550,16 @@ export const gallery: GalleryItem[] = [
   {
     src: "/images/memories/dm-expo-3.webp",
     caption: "DM Expo: VeriDoc on show",
+    date: "2024",
+  },
+  {
+    src: "/images/memories/buildathon.svg",
+    caption: "CORTEX: applauded as the most innovative and productive idea at the Siemens Buildathon",
+    date: "2024",
+  },
+  {
+    src: "/images/memories/dify-workshop.svg",
+    caption: "Dify workshop: a hands-on session for 100+ participants building AI agents and AI systems",
     date: "2024",
   },
 ];

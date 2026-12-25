@@ -40,9 +40,9 @@ interface SocialIconsProps {
   iconClassName?: string;
 }
 
-/** Social links from content.ts, in the reference order: LinkedIn, X, GitHub, email. */
+/** Social links from content.ts: LinkedIn, GitHub, email. */
 export default function SocialIcons({ className, iconClassName = "size-5" }: SocialIconsProps) {
-  const order = ["linkedin", "x", "github", "email"] as const;
+  const order = ["linkedin", "github", "email"] as const;
   return (
     <ul className={`flex items-center ${className ?? ""}`}>
       {order.map((key) => (

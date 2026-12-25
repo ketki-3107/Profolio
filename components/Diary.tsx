@@ -2,12 +2,11 @@
 
 import { forwardRef, useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import HTMLFlipBook from "react-pageflip";
-import { achievements, profile, type Achievement } from "@/data/content";
+import { profile } from "@/data/content";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   BOOK,
   FLIP,
-  MEMORIES_PER_PAGE,
   SPREADS,
   SPREAD_START,
   isSpreadHash,
@@ -18,7 +17,6 @@ import Page from "./Page";
 import BackPage from "./pages/BackPage";
 import { AboutLeftPage, AboutRightPage } from "./pages/AboutSpread";
 import { JourneyPage } from "./pages/JourneySpread";
-import { MemoriesPage } from "./pages/MemoriesSpread";
 import { SkillsLeftPage, SkillsRightPage } from "./pages/SkillsSpread";
 
 /** Minimal slice of the StPageFlip API we use. */
@@ -52,12 +50,6 @@ const LeatherCover = forwardRef<HTMLDivElement>(function LeatherCover(_, ref) {
     </div>
   );
 });
-
-function chunk<T>(list: T[], size: number): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
-  return out;
-}
 
 /**
  * Builds the page list once. With showCover, spreads are [0], [1,2], [3,4]...
@@ -99,18 +91,6 @@ function buildPages(): ReactElement[] {
     </Page>,
   );
 
-  // Memories: max 3 per page, padded to whole spreads.
-  const chunks: Achievement[][] = chunk(achievements, MEMORIES_PER_PAGE);
-  while (chunks.length < 2 || chunks.length % 2 !== 0) chunks.push([]);
-  chunks.forEach((items, n) => {
-    const i = pages.length;
-    pages.push(
-      <Page key={`mem-${n}`} side={sideOf(i)} number={i}>
-        <MemoriesPage items={items} heading={n === 0 ? "Memories" : undefined} />
-      </Page>,
-    );
-  });
-
   pages.push(<Page key="endpaper" side={sideOf(pages.length)} />);
   pages.push(
     <Page key="back" side={sideOf(pages.length)} density="hard">
@@ -122,20 +102,14 @@ function buildPages(): ReactElement[] {
 
 const PAGES = buildPages();
 const PAGE_COUNT = PAGES.length;
-/** Endpaper + back page come after the last memories page. */
-const MEMORIES_END = PAGE_COUNT - 2;
+/** Endpaper and back page come after the last spread. */
+const BACK_MATTER = PAGE_COUNT - 2;
 
 function spreadAt(index: number): SpreadHash | null {
-  if (index >= SPREAD_START.memories && index < MEMORIES_END) return "memories";
-  if (index >= SPREAD_START.skills) return index < SPREAD_START.memories ? "skills" : null;
+  if (index >= SPREAD_START.skills) return index < BACK_MATTER ? "skills" : null;
   if (index >= SPREAD_START.journey) return "journey";
   if (index >= SPREAD_START.about) return "about";
   return null;
-}
-
-function indexFromHash(): number {
-  const h = window.location.hash.slice(1);
-  return isSpreadHash(h) ? SPREAD_START[h] : SPREAD_START.about;
 }
 
 const ARROW_CLASS =
@@ -164,7 +138,8 @@ export default function Diary() {
   const reducedMotion = useReducedMotion();
   const bookRef = useRef<BookHandle | null>(null);
   const rootRef = useRef<HTMLElement>(null);
-  const [startIndex] = useState(indexFromHash);
+  // Always starts on About; the URL hash no longer decides the opening spread.
+  const [startIndex] = useState(SPREAD_START.about);
   const [current, setCurrent] = useState(startIndex);
 
   const api = () => bookRef.current?.pageFlip();

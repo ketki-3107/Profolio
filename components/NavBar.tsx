@@ -8,7 +8,7 @@ import { NAV_LINKS } from "@/lib/constants";
 import SocialIcons from "./SocialIcons";
 
 const linkBase =
-  "font-ui text-[15px] font-light tracking-[0.18em] transition hover:text-lamp-amber";
+  "font-ui text-[15px] font-medium uppercase tracking-[0.18em] transition hover:text-lamp-amber";
 
 /**
  * Thin, letter-spaced top bar. "work" / "about" point at diary spreads
