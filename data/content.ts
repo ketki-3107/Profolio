@@ -394,7 +394,7 @@ export const projects: Project[] = [
     year: 2025,
     type: "engineering",
     cover: "/images/projects/cognidoc-banner.png",
-    video: "cognidoc-demo.mp4",
+    video: "https://drive.google.com/file/d/1NfRU_7TPg-fnZRrhQIyK0CohNylxekaO/view?usp=sharing",
     overview: `CogniDoc is an AI-assisted compliance platform for engineering documents. A user selects a rulebook, uploads a PDF or DOCX, and receives a report that shows which requirements passed, which were violated, the supporting evidence for each finding, and highlights on the PDF.
 I built the core AI pipeline and the platform around it: rulebook refinement, document extraction, applicability and verification agents, multi-page reasoning, the reviewer feedback loop, token and cost tracking, role-based access with quotas, and the deployment path. The deployment path covers a Docker Compose stack for cloud hosting and a Windows installer with an offline bundle for on-premises customers. I also worked as a forward-deployed engineer, introducing CogniDoc to internal teams.`,
     problem: `Checking engineering documents against a rulebook is slow, manual, and inconsistent. Reviewers take a long time, often disagree on the same page, and miss rules that span several pages. Each finding also needs auditable evidence, and some customers cannot send documents to a public cloud service. A general-purpose chatbot cannot meet these needs, because it gives answers without verifiable evidence and cannot run inside a customer's network.`,
